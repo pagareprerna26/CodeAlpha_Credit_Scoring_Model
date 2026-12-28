@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" font-family="Segoe UI, Arial, sans-serif">
+<rect width="720" height="400" fill="#ffffff" rx="12"/>
+<text x="360.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Classification Model Comparison</text>
+<rect x="155.0" y="42" width="12" height="12" rx="3" fill="#2563eb"/>
+<text x="172.0" y="52" font-size="11.5" fill="#334155">Logistic Regression</text>
+<rect x="300.0" y="42" width="12" height="12" rx="3" fill="#f59e0b"/>
+<text x="317.0" y="52" font-size="11.5" fill="#334155">Decision Tree</text>
+<rect x="445.0" y="42" width="12" height="12" rx="3" fill="#10b981"/>
+<text x="462.0" y="52" font-size="11.5" fill="#334155">Random Forest</text>
+<line x1="60" y1="336.0" x2="694" y2="336.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="340.0" text-anchor="end" font-size="11" fill="#475569">0.0</text>
+<line x1="60" y1="281.2" x2="694" y2="281.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="285.2" text-anchor="end" font-size="11" fill="#475569">0.2</text>
+<line x1="60" y1="226.4" x2="694" y2="226.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="230.4" text-anchor="end" font-size="11" fill="#475569">0.4</text>
+<line x1="60" y1="171.6" x2="694" y2="171.6" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="175.6" text-anchor="end" font-size="11" fill="#475569">0.6</text>
+<line x1="60" y1="116.8" x2="694" y2="116.8" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="120.8" text-anchor="end" font-size="11" fill="#475569">0.8</text>
+<line x1="60" y1="62.0" x2="694" y2="62.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="50" y="66.0" text-anchor="end" font-size="11" fill="#475569">1.0</text>
+<rect x="77.4" y="131.0" width="28.0" height="205.0" rx="4" fill="#2563eb"/>
+<text x="91.4" y="126.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.75</text>
+<rect x="109.4" y="138.2" width="28.0" height="197.8" rx="4" fill="#f59e0b"/>
+<text x="123.4" y="133.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.72</text>
+<rect x="141.4" y="133.2" width="28.0" height="202.8" rx="4" fill="#10b981"/>
+<text x="155.4" y="128.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.74</text>
+<text x="123.4" y="360" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Accuracy</text>
+<rect x="204.2" y="124.9" width="28.0" height="211.1" rx="4" fill="#2563eb"/>
+<text x="218.2" y="119.9" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.77</text>
+<rect x="236.2" y="137.0" width="28.0" height="199.0" rx="4" fill="#f59e0b"/>
+<text x="250.2" y="132.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.73</text>
+<rect x="268.2" y="130.0" width="28.0" height="206.0" rx="4" fill="#10b981"/>
+<text x="282.2" y="125.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.75</text>
+<text x="250.2" y="360" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Precision</text>
+<rect x="331.0" y="136.3" width="28.0" height="199.7" rx="4" fill="#2563eb"/>
+<text x="345.0" y="131.3" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.73</text>
+<rect x="363.0" y="133.2" width="28.0" height="202.8" rx="4" fill="#f59e0b"/>
+<text x="377.0" y="128.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.74</text>
+<rect x="395.0" y="133.2" width="28.0" height="202.8" rx="4" fill="#10b981"/>
+<text x="409.0" y="128.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.74</text>
+<text x="377.0" y="360" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Recall</text>
+<rect x="457.8" y="130.8" width="28.0" height="205.2" rx="4" fill="#2563eb"/>
+<text x="471.8" y="125.8" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.75</text>
+<rect x="489.8" y="135.1" width="28.0" height="200.9" rx="4" fill="#f59e0b"/>
+<text x="503.8" y="130.1" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.73</text>
+<rect x="521.8" y="131.6" width="28.0" height="204.4" rx="4" fill="#10b981"/>
+<text x="535.8" y="126.6" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.75</text>
+<text x="503.8" y="360" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">F1-Score</text>
+<rect x="584.6" y="107.2" width="28.0" height="228.8" rx="4" fill="#2563eb"/>
+<text x="598.6" y="102.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.83</text>
+<rect x="616.6" y="129.9" width="28.0" height="206.1" rx="4" fill="#f59e0b"/>
+<text x="630.6" y="124.9" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.75</text>
+<rect x="648.6" y="113.2" width="28.0" height="222.8" rx="4" fill="#10b981"/>
+<text x="662.6" y="108.2" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">0.81</text>
+<text x="630.6" y="360" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">ROC-AUC</text>
+<line x1="60" y1="336" x2="694" y2="336" stroke="#94a3b8" stroke-width="1.2"/>
+</svg>

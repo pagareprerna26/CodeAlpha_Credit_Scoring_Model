@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CreditWise — Credit Scoring Model</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+            <path d="M7 15h4" />
+          </svg>
+        </div>
+        <div>
+          <h1>CreditWise</h1>
+          <p class="subtitle">ML Credit Scoring Model &middot; Active Model: <strong>{{ best_model }}</strong></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-tab="predict" role="tab" aria-selected="true">Predict Score</button>
+          <button class="tab-btn" data-tab="metrics" role="tab" aria-selected="false">Model Performance</button>
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark / Light mode">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Tab 1: Predict Score -->
+    <main id="tab-predict" class="tab-panel active">
+      <div class="presets-bar">
+        <span class="presets-label">Try sample profile:</span>
+        <button type="button" class="preset-chip good" data-preset="low">Low-Risk Applicant</button>
+        <button type="button" class="preset-chip fair" data-preset="mid">Borderline Applicant</button>
+        <button type="button" class="preset-chip poor" data-preset="high">High-Risk Applicant</button>
+      </div>
+
+      <div class="predict-grid">
+        <section class="card">
+          <h2>Applicant Financial Details</h2>
+          <form id="predictForm" class="form-grid">
+            <div class="field">
+              <label for="age">Age (years)</label>
+              <input type="number" id="age" min="18" max="90" step="1" required />
+            </div>
+            <div class="field">
+              <label for="employment_years">Employment (years)</label>
+              <input type="number" id="employment_years" min="0" max="60" step="0.5" required />
+            </div>
+            <div class="field">
+              <label for="annual_income">Annual Income (₹)</label>
+              <input type="number" id="annual_income" min="50000" max="50000000" step="1000" required />
+            </div>
+            <div class="field">
+              <label for="savings_balance">Savings Balance (₹)</label>
+              <input type="number" id="savings_balance" min="0" max="100000000" step="1000" required />
+            </div>
+            <div class="field">
+              <label for="total_debt">Total Debt (₹)</label>
+              <input type="number" id="total_debt" min="0" max="100000000" step="1000" required />
+            </div>
+            <div class="field">
+              <label for="monthly_debt_payment">Monthly Debt Payment (₹)</label>
+              <input type="number" id="monthly_debt_payment" min="0" max="5000000" step="500" required />
+            </div>
+            <div class="field">
+              <label for="credit_limit">Total Credit Limit (₹)</label>
+              <input type="number" id="credit_limit" min="1000" max="50000000" step="1000" required />
+            </div>
+            <div class="field">
+              <label for="credit_balance">Current Credit Balance (₹)</label>
+              <input type="number" id="credit_balance" min="0" max="50000000" step="500" required />
+            </div>
+            <div class="field">
+              <label for="credit_history_months">Credit History (months)</label>
+              <input type="number" id="credit_history_months" min="1" max="600" step="1" required />
+            </div>
+            <div class="field">
+              <label for="num_open_accounts">Open Credit Accounts</label>
+              <input type="number" id="num_open_accounts" min="0" max="40" step="1" required />
+            </div>
+            <div class="field">
+              <label for="late_payments_12m">Late Payments (12 mo)</label>
+              <input type="number" id="late_payments_12m" min="0" max="24" step="1" required />
+            </div>
+            <div class="field">
+              <label for="num_defaults">Past Loan Defaults</label>
+              <input type="number" id="num_defaults" min="0" max="10" step="1" required />
+            </div>
+            <div class="field">
+              <label for="loan_purpose">Loan Purpose</label>
+              <select id="loan_purpose">
+                {% for p in loan_purposes %}
+                  <option value="{{ p }}">{{ p }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field">
+              <label for="home_ownership">Home Ownership</label>
+              <select id="home_ownership">
+                {% for h in home_options %}
+                  <option value="{{ h }}">{{ h }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="predictBtn" class="btn-primary">Predict Creditworthiness</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card result-card" id="resultCard">
+          <h2>Credit Assessment Result</h2>
+          <div id="resultContent" class="result-content">
+            <div class="gauge-wrap" id="gaugeWrap"></div>
+            <div class="verdict-badge" id="verdictBadge">—</div>
+            <p class="prob-line" id="probLine">Submit applicant details to evaluate credit risk.</p>
+
+            <div class="ratios-grid" id="ratiosGrid"></div>
+
+            <div class="factors-section" id="factorsSection">
+              <h3>Key Decision Factors</h3>
+              <ul id="factorsList" class="factors-list"></ul>
+            </div>
+          </div>
+          <div class="error-banner hidden" id="errorBanner"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Tab 2: Model Performance -->
+    <main id="tab-metrics" class="tab-panel">
+      <section class="kpi-row" id="kpiRow"></section>
+
+      <section class="card">
+        <div class="card-head-row">
+          <h2>Algorithm Comparison (Test Set — 20% Holdout)</h2>
+          <span class="pill-note" id="datasetNote"></span>
+        </div>
+        <div class="table-wrap">
+          <table class="metrics-table" id="metricsTable">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>5-Fold CV AUC</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <div class="charts-grid">
+        <section class="card">
+          <h2>ROC Curve Comparison</h2>
+          <div id="rocChart" class="chart-box"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head-row">
+            <h2>Confusion Matrix</h2>
+            <select id="cmModelSelect" class="mini-select" aria-label="Select model for confusion matrix"></select>
+          </div>
+          <div id="cmChart" class="chart-box"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-head-row">
+          <h2>Top Feature Importances (Engineered + Raw Features)</h2>
+          <select id="fiModelSelect" class="mini-select" aria-label="Select model for feature importance"></select>
+        </div>
+        <div id="fiChart" class="fi-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      CreditWise &middot; Internship Task 1 (Credit Scoring Model) &middot; Built with Python, scikit-learn &amp; Flask
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
